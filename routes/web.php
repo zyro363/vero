@@ -1,7 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\ProductController; 
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\SupplierController; 
+use App\Http\Controllers\Admin\DashboardController;
 
 // Halaman Depan (Public)
 Route::get('/', function () {
@@ -21,4 +23,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     //crud supplier
     Route::resource('suppliers', \App\Http\Controllers\Admin\SupplierController::class);
+
+    //dashboard
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('products', ProductController::class);
+    Route::resource('suppliers', SupplierController::class);
+
 });
