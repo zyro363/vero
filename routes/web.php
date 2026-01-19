@@ -1,9 +1,17 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth; // Wajib ada
 use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\SupplierController; 
+use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\HomeController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
 
 // Halaman Depan (Public)
 Route::get('/', function () {
@@ -13,21 +21,24 @@ Route::get('/', function () {
 // --- GRUP KHUSUS ADMIN ---
 Route::prefix('admin')->name('admin.')->group(function () {
     
-    //Dashboard Admin
-    Route::get('/', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
-
-    //CRUD Produk
-    Route::resource('products', ProductController::class);
-
-    //crud supplier
-    Route::resource('suppliers', \App\Http\Controllers\Admin\SupplierController::class);
-
-    //dashboard
+    // Dashboard (Panggil Controller, jangan function kosong biar datanya muncul)
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+    // CRUD Produk
     Route::resource('products', ProductController::class);
-    Route::resource('suppliers', SupplierController::class);
 
+    // CRUD Supplier
+    Route::resource('suppliers', SupplierController::class);
 });
+
+// --- ROUTE LOGOUT (TARUH DI LUAR GRUP ADMIN) ---
+// Supaya namanya tetap 'logout', bukan 'admin.logout'
+Route::post('/logout', function () {
+    Auth::logout();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+    return redirect('/');
+})->name('logout');
+
+// Halaman Depan (Public) - SEKARANG PANGGIL CONTROLLER
+Route::get('/', [HomeController::class, 'index'])->name('home');

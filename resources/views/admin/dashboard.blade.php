@@ -69,7 +69,7 @@
                                     <th>Harga</th>
                                     <th>Kategori</th>
                                     <th>Stok</th>
-                                </tr>
+                                    <th width="10%">Aksi</th> </tr>
                             </thead>
                             <tbody>
                                 @forelse($recent_products as $product)
@@ -92,9 +92,14 @@
                                             <span class="text-dark">{{ $product->stock }}</span>
                                         @endif
                                     </td>
+                                    <td class="text-center">
+                                        <a href="{{ route('admin.products.show', $product->id) }}" class="btn btn-info btn-sm" title="Lihat Detail">
+                                            <i class="fas fa-eye"></i> Detail
+                                        </a>
+                                    </td>
                                 </tr>
                                 @empty
-                                <tr><td colspan="6" class="text-center">Belum ada data buah</td></tr>
+                                <tr><td colspan="7" class="text-center">Belum ada data buah</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
@@ -122,7 +127,7 @@
                                     <th>Telepon / WA</th>
                                     <th>Wilayah</th>
                                     <th>Status</th>
-                                </tr>
+                                    <th width="10%">Aksi</th> </tr>
                             </thead>
                             <tbody>
                                 @forelse($recent_suppliers as $supplier)
@@ -148,9 +153,14 @@
                                             <span class="badge badge-danger">Non-Aktif</span>
                                         @endif
                                     </td>
+                                    <td class="text-center">
+                                        <a href="{{ route('admin.suppliers.show', $supplier->id) }}" class="btn btn-info btn-sm" title="Lihat Detail">
+                                            <i class="fas fa-eye"></i> Detail
+                                        </a>
+                                    </td>
                                 </tr>
                                 @empty
-                                <tr><td colspan="6" class="text-center">Belum ada data supplier</td></tr>
+                                <tr><td colspan="7" class="text-center">Belum ada data supplier</td></tr>
                                 @endforelse
                             </tbody>
                         </table>

@@ -4,7 +4,7 @@
         <div class="sidebar-brand-icon rotate-n-15">
             <i class="fas fa-laugh-wink"></i>
         </div>
-        <div class="sidebar-brand-text mx-3">Toko Buah <sup>Baim</sup></div>
+        <div class="sidebar-brand-text mx-3">Toko Buah <sup>VERO</sup></div>
     </a>
 
     <hr class="sidebar-divider my-0">
@@ -25,7 +25,7 @@
         <a class="nav-link" href="{{ route('admin.products.index') }}">
             <i class="fas fa-fw fa-box-open"></i> <span>Data Buah</span></a>
     </li>
-    
+
     <li class="nav-item {{ request()->routeIs('admin.suppliers.*') ? 'active' : '' }}">
     <a class="nav-link" href="{{ route('admin.suppliers.index') }}">
         <i class="fas fa-fw fa-truck"></i> <span>Data Supplier</span></a>
