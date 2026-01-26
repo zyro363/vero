@@ -27,8 +27,18 @@
     </li>
 
     <li class="nav-item {{ request()->routeIs('admin.suppliers.*') ? 'active' : '' }}">
-    <a class="nav-link" href="{{ route('admin.suppliers.index') }}">
-        <i class="fas fa-fw fa-truck"></i> <span>Data Supplier</span></a>
+        <a class="nav-link" href="{{ route('admin.suppliers.index') }}">
+            <i class="fas fa-fw fa-truck"></i> <span>Data Supplier</span></a>
+    </li>
+
+    <li class="nav-item {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('admin.customers.index') }}">
+            <i class="fas fa-fw fa-users"></i> <span>Data Pelanggan</span></a>
+    </li>
+
+    <li class="nav-item {{ request()->routeIs('admin.transactions.*') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('admin.transactions.index') }}">
+            <i class="fas fa-fw fa-cash-register"></i> <span>Transaksi</span></a>
     </li>
 
     <hr class="sidebar-divider d-none d-md-block">

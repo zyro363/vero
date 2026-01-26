@@ -13,11 +13,16 @@ class Supplier extends Model
         'company_name',
         'contact_person',
         'phone',
-        'email',          
+        'email',
         'region',
-        'address',        
-        'bank_name',      
-        'bank_number',    
+        'address',
+        'bank_name',
+        'bank_number',
         'is_active'
     ];
+
+    public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
 }

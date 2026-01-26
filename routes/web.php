@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth; // Wajib ada
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SupplierController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\HomeController;
 
@@ -20,7 +22,7 @@ Route::get('/', function () {
 
 // --- GRUP KHUSUS ADMIN ---
 Route::prefix('admin')->name('admin.')->group(function () {
-    
+
     // Dashboard (Panggil Controller, jangan function kosong biar datanya muncul)
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -29,6 +31,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     // CRUD Supplier
     Route::resource('suppliers', SupplierController::class);
+
+    // CRUD Customer
+    Route::resource('customers', CustomerController::class);
+
+    // CRUD Transaction
+    Route::resource('transactions', TransactionController::class);
 });
 
 // --- ROUTE LOGOUT (TARUH DI LUAR GRUP ADMIN) ---
