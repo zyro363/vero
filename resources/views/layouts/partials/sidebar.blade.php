@@ -9,11 +9,13 @@
 
     <hr class="sidebar-divider my-0">
 
+    @if(auth()->user()->role === 'admin')
     <li class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('admin.dashboard') }}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span></a>
     </li>
+    @endif
 
     <hr class="sidebar-divider">
 
@@ -21,20 +23,28 @@
         Manajemen Data
     </div>
 
+    @if(auth()->user()->role === 'admin')
     <li class="nav-item {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('admin.products.index') }}">
             <i class="fas fa-fw fa-box-open"></i> <span>Data Buah</span></a>
     </li>
+    @endif
 
+    @if(auth()->user()->role === 'admin')
     <li class="nav-item {{ request()->routeIs('admin.suppliers.*') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('admin.suppliers.index') }}">
             <i class="fas fa-fw fa-truck"></i> <span>Data Supplier</span></a>
     </li>
+    @endif
 
-    <li class="nav-item {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
-        <a class="nav-link" href="{{ route('admin.customers.index') }}">
-            <i class="fas fa-fw fa-users"></i> <span>Data Pelanggan</span></a>
+    @if(auth()->user()->role === 'admin')
+    <li class="nav-item {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('admin.users.index') }}">
+            <i class="fas fa-fw fa-user-cog"></i> <span>Data Pengguna</span></a>
     </li>
+    @endif
+
+
 
     <li class="nav-item {{ request()->routeIs('admin.transactions.*') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('admin.transactions.index') }}">

@@ -2,9 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth; // Wajib ada
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SupplierController;
-use App\Http\Controllers\Admin\CustomerController;
+
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\HomeController;
@@ -16,37 +17,41 @@ use App\Http\Controllers\HomeController;
 */
 
 // Halaman Depan (Public)
-Route::get('/', function () {
-    return view('welcome');
-});
+
+// Login Routes
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+
+// Halaman Depan (Public)
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // --- GRUP KHUSUS ADMIN ---
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
 
-    // Dashboard (Panggil Controller, jangan function kosong biar datanya muncul)
+    // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    // CRUD Produk
-    Route::resource('products', ProductController::class);
+    // CRUD Produk (Admin Only)
+    Route::resource('products', ProductController::class)->middleware('admin');
 
-    // CRUD Supplier
-    Route::resource('suppliers', SupplierController::class);
+    // CRUD Supplier (Admin Only)
+    Route::resource('suppliers', SupplierController::class)->middleware('admin');
 
-    // CRUD Customer
-    Route::resource('customers', CustomerController::class);
+
 
     // CRUD Transaction
     Route::resource('transactions', TransactionController::class);
+
+    // CRUD User (Admin Only)
+    Route::resource('users', \App\Http\Controllers\Admin\UserController::class)->middleware('admin');
 });
 
 // --- ROUTE LOGOUT (TARUH DI LUAR GRUP ADMIN) ---
-// Supaya namanya tetap 'logout', bukan 'admin.logout'
 Route::post('/logout', function () {
     Auth::logout();
     request()->session()->invalidate();
     request()->session()->regenerateToken();
     return redirect('/');
 })->name('logout');
-
-// Halaman Depan (Public) - SEKARANG PANGGIL CONTROLLER
-Route::get('/', [HomeController::class, 'index'])->name('home');

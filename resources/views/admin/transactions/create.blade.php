@@ -13,20 +13,22 @@
         <form action="{{ route('admin.transactions.store') }}" method="POST">
             @csrf
 
+            @if(auth()->user()->role === 'admin')
             <div class="form-group">
-                <label for="customer_id">Pilih Pelanggan</label>
-                <select name="customer_id" class="form-control @error('customer_id') is-invalid @enderror" required>
-                    <option value="">-- Pilih Pelanggan --</option>
-                    @foreach($customers as $customer)
-                    <option value="{{ $customer->id }}" {{ old('customer_id') == $customer->id ? 'selected' : '' }}>
-                        {{ $customer->name }} - {{ $customer->phone }}
+                <label for="user_id">Pilih Pelanggan (User)</label>
+                <select name="user_id" class="form-control @error('user_id') is-invalid @enderror">
+                    <option value="">-- Pilih User --</option>
+                    @foreach($users as $user)
+                    <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>
+                        {{ $user->name }} - {{ $user->email }}
                     </option>
                     @endforeach
                 </select>
-                @error('customer_id')
+                @error('user_id')
                 <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
+            @endif
 
             <div class="form-group">
                 <label for="product_id">Pilih Buah / Produk</label>
@@ -39,6 +41,21 @@
                     @endforeach
                 </select>
                 @error('product_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="supplier_id">Pilih Supplier (Opsional)</label>
+                <select name="supplier_id" class="form-control @error('supplier_id') is-invalid @enderror">
+                    <option value="">-- Tidak Ada Supplier / Stok Sendiri --</option>
+                    @foreach($suppliers as $supplier)
+                    <option value="{{ $supplier->id }}" {{ old('supplier_id') == $supplier->id ? 'selected' : '' }}>
+                        {{ $supplier->company_name }}
+                    </option>
+                    @endforeach
+                </select>
+                @error('supplier_id')
                 <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>

@@ -4,8 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Transaction;
-use App\Models\Customer;
+use App\Models\User;
 use App\Models\Product;
+use App\Models\Supplier;
 use Illuminate\Http\Request;
 
 class TransactionController extends Controller
@@ -15,10 +16,15 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        // Eager load customer dan product biar query efisien
-        $transactions = Transaction::with(['customer', 'product'])
-            ->latest()
-            ->paginate(10);
+        // Query dasar
+        $query = Transaction::with(['user', 'product.supplier', 'supplier']);
+
+        // Jika bukan admin, hanya ambil transaksi sendiri
+        if (\Illuminate\Support\Facades\Auth::user()->role !== 'admin') {
+            $query->where('user_id', \Illuminate\Support\Facades\Auth::id());
+        }
+
+        $transactions = $query->latest()->paginate(10);
 
         return view('admin.transactions.index', compact('transactions'));
     }
@@ -28,10 +34,12 @@ class TransactionController extends Controller
      */
     public function create()
     {
-        $customers = Customer::all();
-        $products = Product::where('stock', '>', 0)->get(); // Hanya produk yang ada stok
+        // Ambil hanya user dengan rule 'user' (pelanggan), atau semua user
+        $users = User::where('role', 'user')->get();
+        $products = Product::where('stock', '>', 0)->get();
+        $suppliers = Supplier::all();
 
-        return view('admin.transactions.create', compact('customers', 'products'));
+        return view('admin.transactions.create', compact('users', 'products', 'suppliers'));
     }
 
     /**
@@ -39,9 +47,15 @@ class TransactionController extends Controller
      */
     public function store(Request $request)
     {
+        // Jika user bukan admin, otomatis pakai ID sendiri
+        if (\Illuminate\Support\Facades\Auth::user()->role !== 'admin') {
+            $request->merge(['user_id' => \Illuminate\Support\Facades\Auth::id()]);
+        }
+
         $request->validate([
-            'customer_id' => 'required|exists:customers,id',
+            'user_id' => 'required|exists:users,id',
             'product_id' => 'required|exists:products,id',
+            'supplier_id' => 'nullable|exists:suppliers,id',
             'quantity' => 'required|integer|min:1',
         ]);
 
@@ -58,8 +72,9 @@ class TransactionController extends Controller
 
         // Simpan Transaksi
         Transaction::create([
-            'customer_id' => $request->customer_id,
+            'user_id' => $request->user_id,
             'product_id' => $request->product_id,
+            'supplier_id' => $request->supplier_id, // Simpan supplier_id
             'quantity' => $request->quantity,
             'total_price' => $totalPrice
         ]);

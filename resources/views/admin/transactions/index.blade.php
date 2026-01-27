@@ -25,9 +25,12 @@
                     <tr>
                         <th width="5%">No</th>
                         <th>Tanggal</th>
+                        @if(auth()->user()->role === 'admin')
                         <th>Pelanggan</th>
+                        @endif
+                        <th>Supplier</th>
                         <th>Produk</th>
-                        <th>Jml (Buah)</th>
+                        <th>Jumlah(Buah)</th>
                         <th>Total Harga</th>
                         <th width="10%">Aksi</th>
                     </tr>
@@ -37,11 +40,22 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $transaction->created_at->format('d M Y H:i') }}</td>
+                        @if(auth()->user()->role === 'admin')
                         <td>
-                            @if($transaction->customer)
-                            {{ $transaction->customer->name }}
+                            @if($transaction->user)
+                            {{ $transaction->user->name }}
                             @else
-                            <span class="text-muted">Pelanggan Dihapus</span>
+                            <span class="text-muted">User Dihapus</span>
+                            @endif
+                        </td>
+                        @endif
+                        <td>
+                            @if($transaction->supplier)
+                            {{ $transaction->supplier->company_name }}
+                            @elseif($transaction->product && $transaction->product->supplier)
+                            <span class="text-muted" title="Supplier dari Produk">{{ $transaction->product->supplier->company_name }}</span>
+                            @else
+                            <span class="text-muted">-</span>
                             @endif
                         </td>
                         <td>
